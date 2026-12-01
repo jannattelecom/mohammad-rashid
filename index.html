@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOHAMMAD RASHED VEGETABLE GARDEN - মোহাম্মদ রাশেদ - حديقة محمد راشد</title>
+<meta name="theme-color" content="#e60000">
+<style>
+*{box-sizing:border-box}body{font-family:sans-serif;background:#ffebee;margin:0;padding:12px;padding-bottom:80px}
+.top{background:#e60000;color:#fff;padding:14px;border-radius:14px;text-align:center}
+.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0;font-size:13px;opacity:.9}
+.card{background:#fff;padding:14px;border-radius:14px;margin-top:12px;border:1px solid #ffcdd2}
+.card h3{margin:0 0 8px;color:#b71c1c}
+.total{background:#b71c1c;color:#fff;text-align:center;font-size:18px;font-weight:bold}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
+button{background:#e60000;color:#fff;border:none;font-weight:bold;cursor:pointer}
+.btnGreen{background:#2e7d32}.btnGrey{background:#eee;color:#111}.btnOrange{background:#ff8f00}
+.small{font-size:12px;color:#888}
+.sync{font-size:12px;color:#b71c1c;text-align:center;font-weight:bold;margin-top:8px}
+#adminBox{display:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:30px;font-size:15px;font-weight:bold;display:none;z-index:999;max-width:92%;text-align:center}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.menuBtn{padding:16px;font-size:15px;border-radius:12px}
+.menuBtn.on{background:#b71c1c}
+.secTitle{background:#e60000;color:#fff;padding:10px 12px;border-radius:8px;font-weight:bold;margin:12px 0 8px;font-size:15px}
+.secTitleHalf{background:#ff8f00;color:#fff;padding:10px 12px;border-radius:8px;font-weight:bold;margin:12px 0 8px;font-size:15px}
+.grid5{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid5 label{font-size:12px;font-weight:bold;color:#333;display:block}
+.grid5 input{margin:4px 0}
+.entry{padding:12px;border:2px solid #e60000;border-radius:12px;margin-bottom:10px;background:#fff5f5}
+.entry b{font-size:16px;color:#b71c1c}
+.vegCard{padding:14px;border:3px solid #e60000;border-radius:14px;margin-bottom:12px;background:#fff5f5}
+.vegCard h4{margin:0 0 8px;color:#b71c1c;font-size:18px}
+.dayRow{padding:14px;border:2px solid #e60000;border-radius:12px;margin-bottom:10px;background:#fff;cursor:pointer}
+.dayRow.open{background:#fff5f5;border-color:#b71c1c}
+.dayRow b{font-size:17px;color:#b71c1c}
+.monthGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.monthBtn{background:#fff;color:#111;border:2px solid #e60000;padding:14px 6px;font-size:14px}
+.monthBtn.on{background:#e60000;color:#fff}
+.vegRow{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee}
+.vegRow b{color:#b71c1c}
+.miniBtn{width:auto;padding:7px 10px;font-size:13px;margin:0 2px}
+.sumBox{background:#111;color:#fff;border-radius:12px;padding:14px;margin:10px 0}
+.sumBoxRed{background:#b71c1c;color:#fff;border-radius:12px;padding:14px;margin:10px 0}
+.tri{font-size:13px;color:#666;font-weight:normal}
+.autoNote{background:#e8f5e9;border:2px dashed #2e7d32;border-radius:12px;padding:12px;font-size:14px;color:#1b5e20}
+.personGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.personBtn{background:#fff;color:#111;border:3px solid #e60000;padding:14px 4px;font-size:14px;font-weight:bold}
+.personBtn.on{background:#e60000;color:#fff}
+.personTag{display:inline-block;background:#ff8f00;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px 0}
+.personEditRow{display:flex;justify-content:space-between;align-items:center;padding:12px;border:2px solid #e60000;border-radius:12px;margin-bottom:10px;background:#fff5f5}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="top"><h1>🥬 MOHAMMAD RASHED</h1><h1 style="font-size:18px">VEGETABLE GARDEN</h1><h1 style="font-size:18px">মোহাম্মদ রাশেদ ভেজিটেবল গার্ডেন</h1><h1 style="font-size:18px">حديقة محمد راشد للخضروات</h1><p>সবজির গার্ডেন - Vegetable Garden - حديقة الخضروات</p></div>
+<div class="sync" id="syncStatus">🔴 লাল খাতা - Red Khata - الدفتر الأحمر</div>
+<div class="card" id="loginBox">
+<h3>🔐 অ্যাডমিন পাসওয়ার্ড<br><span class="tri">Admin Password - كلمة مرور المدير</span></h3>
+<input type="password" id="pass" placeholder="পাসওয়ার্ড দিন / Password / كلمة المرور">
+<button onclick="login()">🔓 ভিতরে ঢুকুন / Login / دخول</button>
+<p class="small">পাসওয়ার্ড: 8109910</p>
+</div>
+<div class="card" id="adminBox">
+<h3>✅ স্বাগতম - Welcome - أهلا وسهلا - রাশেদ ভাই</h3>
+<div class="menuGrid">
+<button class="menuBtn on" id="btnTabAdd" onclick="showTab('add')">➕ এড করুন<br><small>Add / إضافة</small></button>
+<button class="menuBtn" id="btnTabDaily" onclick="showTab('daily')">📅 প্রতিদিনের টোটাল<br><small>Daily Total / إجمالي يومي</small></button>
+<button class="menuBtn" id="btnTabMonth" onclick="showTab('month')">📅 ১২ মাসের হিসাব<br><small>12 Months / ١٢ شهر</small></button>
+<button class="menuBtn" id="btnTabVeg" onclick="showTab('veg')">🥬 সবজি + নাম এডিট<br><small>Vegetable + Names / خضروات + أسماء</small></button>
+</div>
+<p class="small" style="text-align:center">৪টা বাটন আলাদা আলাদা</p>
+<button class="btnGrey" onclick="logout()" style="margin-top:6px">🚪 লগআউট / Logout / خروج</button>
+</div>
+<div class="card total">আজকের টোটাল / Today's Total: <span id="todayTotalBucket">0</span> বাকেট / Bucket / سلة | <span id="todayTotalHalf">0</span> আধা (১/২) / Half / نصف | <span id="todayTotalBundle">0</span> বান্ডেল / Bundle / حزمة | <span id="todayTotalPiece">0</span> পিস / Piece / قطعة<br><span style="font-size:13px;font-weight:normal">এই মাসের টোটাল / This Month: <span id="monthTotalBucket">0</span> বাকেট | <span id="monthTotalHalf">0</span> আধা (১/২) | <span id="monthTotalBundle">0</span> বান্ডেল | <span id="monthTotalPiece">0</span> পিস</span></div>
+<div class="card" id="tabAdd" style="display:none">
+<h3>➕ প্রতিদিনের হিসাব এড করুন<br><span class="tri">Add Daily Account - إضافة الحساب اليومي</span></h3>
+<div class="autoNote">⭐ <b>অটো-ঘর:</b> নতুন সবজির নাম বসালেই নিচে ওই সবজির জন্য <b>৫ বাকেট (ফুল) + ৫ আধা (১/২) + পাতা + পিসের ঘর অটোমেটিক</b> লেগে যাবে।</div>
+<label><b>👤 কে আপডেট করছে? / Who is Updating? / من يقوم بالتحديث؟</b></label>
+<div class="personGrid" id="personSelect"></div>
+<p class="small" id="selectedPersonText">সিলেক্ট করা আছে: ফেরদৌস</p>
+<label><b>📅 তারিখ / Date / التاريخ</b></label>
+<input type="date" id="entryDate">
+<label><b>🔍 সবজি খুঁজুন / Search Vegetable / ابحث عن الخضار</b></label>
+<input id="addSearch" placeholder="নাম লিখে খুঁজুন - যেমন: শসা / Cucumber / خيار" oninput="renderAddCards()">
+<p class="small" id="vegCountInfo">মোট সবজি: ২২টা</p>
+<div id="addCards"></div>
+<button class="btnGreen" onclick="saveAllVeg()">✅ সব সবজির হিসাব একসাথে Save করুন / Save All / حفظ الكل</button>
+</div>
+<div class="card" id="tabDaily" style="display:none">
+<h3>📅 প্রতিদিনের টোটাল - আলাদা<br><span class="tri">Daily Total - 1 to 30 Date - إجمالي يومي من ١ إلى ٣٠</span></h3>
+<p class="small">১ থেকে ৩০ তারিখ পর্যন্ত প্রতিদিন কত ফুল বাকেট + কত আধা (১/২) + কত বান্ডেল + কত পিস গেছে।</p>
+<label><b>📅 মাস + বছর বাছুন / Select Month + Year</b></label>
+<div style="display:flex;gap:8px"><input type="month" id="dailyMonth" style="flex:1"><button onclick="renderDaily()" style="width:auto;min-width:90px">দেখুন / View / عرض</button></div>
+<div class="sumBoxRed" id="dailySum">মাস বাছুন</div>
+<div id="dailyList"></div>
+</div>
+<div class="card" id="tabMonth" style="display:none">
+<h3>📅 ১২ মাসের হিসাব - আলাদা<br><span class="tri">12 Months Account - حساب ١٢ شهر</span></h3>
+<p class="small">যে মাসে টাচ করবেন - ওই মাসটা খুলে ১ থেকে ৩০ তারিখ পর্যন্ত ফুল ডিটেলস আসবে।</p>
+<label><b>📅 বছর বাছুন / Select Year / اختر السنة</b></label>
+<select id="yearSelect" onchange="renderMonthGrid()"></select>
+<div class="monthGrid" id="monthGrid"></div>
+<div class="sumBox" id="monthDetail">একটা মাসে টাচ করুন - Touch a month</div>
+<div id="monthDetailList"></div>
+</div>
+<div class="card" id="tabVeg" style="display:none">
+<h3>🥬 সবজি অ্যাড / এডিট + ৩ জনার নাম এডিট<br><span class="tri">Vegetable + 3 Persons Names - خضروات + أسماء</span></h3>
+<div class="autoNote">👤 <b>৩ জনার নাম এখান থেকে বদলাতে পারবেন - ছুটিতে গেলে নতুন লোকের নাম বসান</b><br>যেমন: ফেরদৌস ছুটিতে গেলো → ✏️ নাম বদলান → কাদের - বাগিচা ১ → ✅ Save → সবার মোবাইলে অটো চলে যাবে। আগের হিসাব থাকবে।</div>
+<div id="personEditList"></div>
+<div style="height:10px"></div>
+<div class="autoNote">👇 <b>নতুন সবজি - এখানে শুধু নামটা বসান - ঘর অটো লেগে যাবে</b><br>নতুন সবজির নাম লিখুন - মার্কেটের নামে লিখুন: বাংলা / English Market Name / الاسم في السوق</div>
+<input id="newVegName" placeholder="নতুন সবজির নাম - New Vegetable - خضار جديد - বাংলা / English / عربي">
+<button class="btnGreen" onclick="addVeg()">➕ সবজি অ্যাড করুন / Add Vegetable - ঘর অটো লেগে যাবে</button>
+<div id="vegList" style="margin-top:10px"></div>
+</div>
+<div class="card" id="todayCard" style="display:none">
+<h3>📅 আজকের হিসাব - Today's Account - حساب اليوم - <span id="todayDateText"></span></h3>
+<div id="todayList"></div>
+</div>
+<script>
+const PANTRY_ID="8eba2d8a-2c80-4a24-915a-6c27e4f0f6f4";
+const BASKET="rashed_veg_garden_v1";
+const CLOUD_URL="https://getpantry.cloud/apiv1/pantry/"+PANTRY_ID+"/basket/"+BASKET;
+const ADMIN_PASS="8109910";
+let vegetables=[];
+let entries=[];
+let persons=[
+  {id:1, name:"ফেরদৌস - বাগিচা ১ / Ferdous - Garden 1 / فردوس - حديقة ١"},
+  {id:2, name:"সালাম - বাগিচা ২ / Salam - Garden 2 / سلام - حديقة ٢"},
+  {id:3, name:"আলী - বাগিচা ৩ / Ali - Garden 3 / علي - حديقة ٣"}
+];
+let selectedPersonId=1;
+let isSaving=false, lastCloudTime=0, lastLocalSaveTime=0, localDirty=false, lastHash="";
+let selYear=new Date().getFullYear(), selMonth=new Date().getMonth()+1;
+let openDay=null, openMonthDay=null;
+function showToast(msg){ let t=document.getElementById('toast'); if(!t) return; t.innerText=msg; t.style.display='block'; setTimeout(function(){ t.style.display='none'; },4000); }
+function isAdmin(){ return document.getElementById('adminBox').style.display==='block'; }
+function todayISO(){ let d=new Date(); let m=('0'+(d.getMonth()+1)).slice(-2); let day=('0'+d.getDate()).slice(-2); return d.getFullYear()+'-'+m+'-'+day; }
+function personName(id){ let p=persons.find(function(x){ return x.id===id; }); return p?p.name:("বাগিচা "+id); }
+function personShort(id){ let n=personName(id); return n.split('/')[0].trim(); }
+function defaultVeg(){
+  let names=[
+    "বাংলা শসা / Bangladeshi Cucumber / خيار بنغلاديشي",
+    "হিন্দি শসা / Indian Cucumber / خيار هندي",
+    "আরাবিয়ান শসা / Arabic Cucumber / خيار عربي",
+    "টমেটো / Tomato / طماطم",
+    "কালো বেগুন / Black Brinjal / باذنجان أسود",
+    "বিবিসি বেগুন / BBC Brinjal / باذنجان بي بي سي",
+    "মাসি বেগুন / Masi Brinjal / باذنجان ماسي",
+    "লাফা বেগুন / Lafa Brinjal / باذنجان لافا",
+    "লাল বেগুন / Red Brinjal / باذنجان أحمر",
+    "কোসা / Kosa / Zucchini / كوسا",
+    "লাউ / Bottle Gourd / Lauki / قرع طويل",
+    "করলা / Bitter Gourd / Karela / قرع مر / كيرلا",
+    "বললরি / Bollori / بولوري",
+    "আরবিয়ান মরিচ / Arabian Chilli / فلفل عربي حار",
+    "ক্যাপসিক্যাপ / Capsicum / Bell Pepper / فلفل رومي / كابسيكم",
+    "সিম / Hyacinth Bean / Seem / فاصوليا / سيم",
+    "পাতাকপি / Cabbage / ملفوف / كرنب",
+    "ফুলকপি / Cauliflower / قرنبيط / زهرة",
+    "পুদিনা পাতা / Mint Leaves / نعناع",
+    "ধনিয়া পাতা / Coriander Leaves / كزبرة",
+    "বকদনোস পাতা / Parsley / بقدونس",
+    "হাসপাতা / Lettuce / Has Pata / خس"
+  ];
+  return names.map(function(n,i){ return {id:i+1, name:n}; });
+}
+function saveLocal(){ try{ localStorage.setItem('rashed_veg_local', JSON.stringify({vegetables:vegetables, entries:entries, persons:persons, updatedAt:lastLocalSaveTime||Date.now()})); }catch(e){} }
+function loadLocal(){
+  try{ let s=localStorage.getItem('rashed_veg_local'); if(s){ let j=JSON.parse(s); if(j && j.vegetables){ vegetables=j.vegetables; entries=j.entries||[]; if(j.persons && j.persons.length===3) persons=j.persons; lastLocalSaveTime=j.updatedAt||0; try{ lastHash=JSON.stringify({vegetables:vegetables,entries:entries,persons:persons}); }catch(e){} return true; } } }catch(e){}
+  vegetables=defaultVeg(); entries=[]; return false;
+}
+async function saveCloud(){
+  if(isSaving) return false; isSaving=true; localDirty=true; lastLocalSaveTime=Date.now(); lastCloudTime=lastLocalSaveTime;
+  try{ lastHash=JSON.stringify({vegetables:vegetables,entries:entries,persons:persons}); }catch(e){}
+  saveLocal();
+  let st=document.getElementById('syncStatus'); if(st) st.innerText='☁️ সবার মোবাইলে পাঠানো হচ্ছে...';
+  for(let a=1;a<=2;a++){ try{ let r=await fetch(CLOUD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vegetables:vegetables,entries:entries,persons:persons,updatedAt:lastLocalSaveTime})}); if(r.ok){ if(st) st.innerText='✅ সেভ হয়ে গেছে - Saved'; localDirty=false; isSaving=false; return true; } }catch(e){} await new Promise(function(res){ setTimeout(res,800); }); }
+  if(st) st.innerText='📱 মোবাইলে সেভ আছে'; isSaving=false; return false;
+}
+async function loadCloud(force){
+  if(isSaving && !force) return;
+  if(localDirty && Date.now()-lastLocalSaveTime<30000){ if(!isSaving) saveCloud(); renderAll(); return; }
+  try{ let r=await fetch(CLOUD_URL); if(r.ok){ let j=await r.json(); if(j && j.vegetables){ let ct=j.updatedAt||0; if(ct && ct<lastLocalSaveTime){ if(!isSaving) saveCloud(); renderAll(); return; } if(ct && ct<=lastCloudTime && !force){ renderAll(); return; } let nh=""; try{ nh=JSON.stringify({vegetables:j.vegetables,entries:j.entries||[],persons:j.persons||persons}); }catch(e){} if(nh && nh===lastHash){ lastCloudTime=ct||lastCloudTime; return; } lastHash=nh; lastCloudTime=ct||Date.now(); vegetables=j.vegetables||vegetables; entries=j.entries||[]; if(j.persons && j.persons.length===3) persons=j.persons; localDirty=false; saveLocal(); let st=document.getElementById('syncStatus'); if(st) st.innerText='☁️ Cloud Connected'; renderAll(); return; } } }catch(e){}
+  let st2=document.getElementById('syncStatus'); if(st2) st2.innerText='📱 মোবাইলে সেভ আছে'; renderAll();
+}
+function login(){
+  if(document.getElementById('pass').value===ADMIN_PASS){
+    document.getElementById('adminBox').style.display='block';
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('todayCard').style.display='block';
+    showTab('add');
+    showToast('✅ অ্যাডমিন - Welcome - أهلا وسهلا - স্বাগতম রাশেদ ভাই');
+  } else alert('ভুল পাসওয়ার্ড!');
+}
+function logout(){
+  document.getElementById('adminBox').style.display='none';
+  document.getElementById('loginBox').style.display='block';
+  ['tabAdd','tabDaily','tabMonth','tabVeg','todayCard'].forEach(function(id){ let el=document.getElementById(id); if(el) el.style.display='none'; });
+  document.getElementById('pass').value='';
+  showToast('🚪 লগআউট হয়ে গেছে');
+}
+function showTab(tab){
+  if(!isAdmin()){ alert('আগে পাসওয়ার্ড দিয়ে ঢুকুন'); return; }
+  let map={add:'tabAdd', daily:'tabDaily', month:'tabMonth', veg:'tabVeg'};
+  ['add','daily','month','veg'].forEach(function(t){
+    let el=document.getElementById(map[t]); if(el) el.style.display=(t===tab?'block':'none');
+    let btn=document.getElementById('btnTab'+t.charAt(0).toUpperCase()+t.slice(1)); if(btn) btn.className='menuBtn'+(t===tab?' on':'');
+  });
+  if(tab==='daily') renderDaily();
+  if(tab==='month') renderMonthGrid();
+  if(tab==='veg'){ renderVegList(); renderPersonEdit(); }
+  if(tab==='add'){ renderPersonSelect(); renderAddCards(); }
+  let el2=document.getElementById(map[tab]); if(el2) el2.scrollIntoView({behavior:'smooth'});
+}
+function numVal(id){ let el=document.getElementById(id); if(!el) return 0; let v=Number(el.value||0); return isNaN(v)?0:v; }
+function renderPersonSelect(){
+  let box=document.getElementById('personSelect'); if(!box) return;
+  box.innerHTML=persons.map(function(p){
+    return '<button class="personBtn '+(p.id===selectedPersonId?'on':'')+'" onclick="selectPerson('+p.id+')">'+p.name.split('/')[0]+'<br><small>'+p.name.split('/')[1]+'</small></button>';
+  }).join('');
+  let txt=document.getElementById('selectedPersonText'); if(txt) txt.innerText='সিলেক্ট করা আছে: '+personName(selectedPersonId)+' - এই নামে Save হবে ✅';
+}
+function selectPerson(id){ selectedPersonId=id; renderPersonSelect(); showToast('👤 সিলেক্ট: '+personShort(id)+' - এখন এই নামে আপডেট হবে'); }
+function renderPersonEdit(){
+  let el=document.getElementById('personEditList'); if(!el) return;
+  el.innerHTML=persons.map(function(p){
+    return '<div class="personEditRow"><div><b>👤 '+p.id+' নম্বর লোক</b><br><span style="font-size:15px;color:#b71c1c;font-weight:bold">'+p.name+'</span><br><span class="small">ছুটিতে গেলে এখান থেকে নাম বদলান</span></div><button class="miniBtn btnOrange" onclick="editPersonName('+p.id+')">✏️ নাম বদলান</button></div>';
+  }).join('');
+}
+function editPersonName(id){
+  let p=persons.find(function(x){ return x.id===id; }); if(!p) return;
+  let nn=prompt('নতুন লোকের নাম লিখুন - যেমন: কাদের - বাগিচা ১ / Kader - Garden 1 / قادر\n\nআগের নাম: '+p.name, p.name);
+  if(nn===null) return; nn=nn.trim(); if(!nn){ alert('নাম লিখেন নাই'); return; }
+  if(!confirm('নাম বদলাবেন?\nআগের: '+p.name+'\nনতুন: '+nn)) return;
+  p.name=nn;
+  renderPersonEdit(); renderPersonSelect(); renderAll(); saveCloud();
+  showToast('✅ নাম বদলে গেছে - '+nn.split('/')[0]+' - সবার মোবাইলে চলে গেছে');
+}
+function renderAddCards(){
+  let box=document.getElementById('addCards'); if(!box) return;
+  let q=(document.getElementById('addSearch').value||"").toLowerCase();
+  vegetables.sort(function(a,b){ return a.id-b.id; });
+  let filtered=vegetables.filter(function(v){ return v.name.toLowerCase().indexOf(q)>-1; });
+  let info=document.getElementById('vegCountInfo'); if(info) info.innerText='মোট সবজি / Total: '+vegetables.length+'টা - প্রতিটার ঘর অটো লেগে গেছে ✅';
+  box.innerHTML=filtered.map(function(v){
+    let p='v'+v.id+'_';
+    return '<div class="vegCard"><h4>'+v.id+'. '+v.name+'</h4>'
+    +'<div class="secTitle">🪣 বাকেট (ফুল) / Full Bucket / سلة كاملة</div><div class="grid5">'
+    +'<div><label>১ নম্বর বাকেট<br>No.1</label><input type="number" id="'+p+'b1" placeholder="0" value="0"></div>'
+    +'<div><label>বড় বাকেট<br>Big</label><input type="number" id="'+p+'b2" placeholder="0" value="0"></div>'
+    +'<div><label>মিডিয়াম বাকেট<br>Medium</label><input type="number" id="'+p+'b3" placeholder="0" value="0"></div>'
+    +'<div><label>ছোট বাকেট<br>Small</label><input type="number" id="'+p+'b4" placeholder="0" value="0"></div>'
+    +'<div><label>ডিস্কো বাকেট<br>Disco</label><input type="number" id="'+p+'b5" placeholder="0" value="0"></div>'
+    +'<div><label>🌿 পাতা বান্ডেল<br>Bundle</label><input type="number" id="'+p+'pata" placeholder="0" value="0"></div></div>'
+    +'<div class="secTitleHalf">১/২ আধা (হাফ) / Half (1/2) / نصف</div><div class="grid5">'
+    +'<div><label>১ নম্বর আধা<br>Half No.1 - ১/২</label><input type="number" id="'+p+'a1" placeholder="0" value="0"></div>'
+    +'<div><label>বড় আধা<br>Half Big - ১/২</label><input type="number" id="'+p+'a2" placeholder="0" value="0"></div>'
+    +'<div><label>মিডিয়াম আধা<br>Half Medium - ১/২</label><input type="number" id="'+p+'a3" placeholder="0" value="0"></div>'
+    +'<div><label>ছোট আধা<br>Half Small - ১/২</label><input type="number" id="'+p+'a4" placeholder="0" value="0"></div>'
+    +'<div><label>ডিস্কো আধা<br>Half Disco - ১/২</label><input type="number" id="'+p+'a5" placeholder="0" value="0"></div>'
+    +'<div><label>📦 পিস / Piece</label><input type="number" id="'+p+'piece" placeholder="0" value="0"></div></div>'
+    +'<input id="'+p+'note" placeholder="নোট / Note / ملاحظة">'
+    +'<button class="btnGreen" onclick="saveOneVeg('+v.id+')">✅ Save করুন - '+personShort(selectedPersonId)+' এর নামে</button></div>';
+  }).join('')||'<p>কোনো সবজি পাওয়া যায় নাই</p>';
+}
+function clearAddCards(){
+  vegetables.forEach(function(v){
+    let p='v'+v.id+'_';
+    ['b1','b2','b3','b4','b5','a1','a2','a3','a4','a5','pata','piece'].forEach(function(k){ let el=document.getElementById(p+k); if(el) el.value=0; });
+    let n=document.getElementById(p+'note'); if(n) n.value='';
+  });
+}
+async function saveOneVeg(vegId){
+  if(!isAdmin()){ alert('আগে পাসওয়ার্ড দিয়ে ঢুকুন'); return; }
+  let date=document.getElementById('entryDate').value; if(!date){ alert('তারিখ দিন'); return; }
+  let veg=vegetables.find(function(v){ return v.id===vegId; }); if(!veg) return;
+  let p='v'+vegId+'_';
+  let b=numVal(p+'b1')+numVal(p+'b2')+numVal(p+'b3')+numVal(p+'b4')+numVal(p+'b5');
+  let a=numVal(p+'a1')+numVal(p+'a2')+numVal(p+'a3')+numVal(p+'a4')+numVal(p+'a5');
+  let pata=numVal(p+'pata'), piece=numVal(p+'piece');
+  if(b===0 && a===0 && pata===0 && piece===0){ showToast('⚠️ '+veg.name.split('/')[0]+' - কোনো সংখ্যা লিখেন নাই'); return; }
+  let obj={ id:Date.now()+vegId, date:date, vegId:vegId, vegName:veg.name, personId:selectedPersonId, personName:personName(selectedPersonId), b1:numVal(p+'b1'), b2:numVal(p+'b2'), b3:numVal(p+'b3'), b4:numVal(p+'b4'), b5:numVal(p+'b5'), a1:numVal(p+'a1'), a2:numVal(p+'a2'), a3:numVal(p+'a3'), a4:numVal(p+'a4'), a5:numVal(p+'a5'), pata:pata, piece:piece, bucket:b, ada:a, note:(document.getElementById(p+'note')?document.getElementById(p+'note').value.trim():''), time:Date.now() };
+  entries.unshift(obj);
+  ['b1','b2','b3','b4','b5','a1','a2','a3','a4','a5','pata','piece'].forEach(function(k){ let el=document.getElementById(p+k); if(el) el.value=0; });
+  let n=document.getElementById(p+'note'); if(n) n.value='';
+  renderAll(); await saveCloud(); showToast('✅ Save - '+personShort(selectedPersonId)+' - '+veg.name.split('/')[0]+' - '+b+' বাকেট + '+a+' আধা');
+}
+async function saveAllVeg(){
+  if(!isAdmin()){ alert('আগে পাসওয়ার্ড দিয়ে ঢুকুন'); return; }
+  let date=document.getElementById('entryDate').value; if(!date){ alert('তারিখ দিন'); return; }
+  let saved=0;
+  vegetables.forEach(function(veg){
+    let p='v'+veg.id+'_';
+    let b=numVal(p+'b1')+numVal(p+'b2')+numVal(p+'b3')+numVal(p+'b4')+numVal(p+'b5');
+    let a=numVal(p+'a1')+numVal(p+'a2')+numVal(p+'a3')+numVal(p+'a4')+numVal(p+'a5');
+    let pata=numVal(p+'pata'), piece=numVal(p+'piece');
+    if(b===0 && a===0 && pata===0 && piece===0) return;
+    entries.unshift({ id:Date.now()+veg.id+Math.random(), date:date, vegId:veg.id, vegName:veg.name, personId:selectedPersonId, personName:personName(selectedPersonId), b1:numVal(p+'b1'), b2:numVal(p+'b2'), b3:numVal(p+'b3'), b4:numVal(p+'b4'), b5:numVal(p+'b5'), a1:numVal(p+'a1'), a2:numVal(p+'a2'), a3:numVal(p+'a3'), a4:numVal(p+'a4'), a5:numVal(p+'a5'), pata:pata, piece:piece, bucket:b, ada:a, note:(document.getElementById(p+'note')?document.getElementById(p+'note').value.trim():''), time:Date.now() });
+    saved++;
+  });
+  if(!saved){ showToast('⚠️ কোনো ঘরে সংখ্যা লিখেন নাই'); return; }
+  clearAddCards(); renderAll(); await saveCloud(); showToast('✅ '+saved+'টা সবজি Save - '+personShort(selectedPersonId)+' এর নামে');
+}
+function editEntry(id){
+  let e=entries.find(function(x){ return x.id===id; }); if(!e) return;
+  if(e.personId) selectedPersonId=e.personId;
+  renderPersonSelect();
+  showTab('add');
+  document.getElementById('entryDate').value=e.date;
+  setTimeout(function(){
+    let p='v'+e.vegId+'_';
+    ['b1','b2','b3','b4','b5','a1','a2','a3','a4','a5','pata','piece'].forEach(function(k){ let el=document.getElementById(p+k); if(el) el.value=e[k]||0; });
+    let n=document.getElementById(p+'note'); if(n) n.value=e.note||'';
+    showToast('✏️ এডিট - '+personShort(selectedPersonId)+' এর নামে - Save চাপুন');
+  },300);
+}
+async function deleteEntry(id){
+  let e=entries.find(function(x){ return x.id===id; }); if(!e) return;
+  if(!confirm('ডিলিট করবেন?\n'+e.date+' - '+e.vegName+' - '+(e.personName||''))) return;
+  entries=entries.filter(function(x){ return x.id!==id; });
+  renderAll(); await saveCloud(); showToast('🗑️ ডিলিট হয়ে গেছে');
+}
+function getMonthEntries(year, month){
+  let prefix=year+'-'+('0'+month).slice(-2);
+  return entries.filter(function(e){ return (e.date||'').startsWith(prefix); });
+}
+function calcListTotals(list){
+  let b=0, ada=0, pata=0, piece=0;
+  let b1=0,b2=0,b3=0,b4=0,b5=0, a1=0,a2=0,a3=0,a4=0,a5=0;
+  list.forEach(function(e){
+    b+=Number(e.bucket||0); ada+=Number(e.ada||0); pata+=Number(e.pata||0); piece+=Number(e.piece||0);
+    b1+=Number(e.b1||0); b2+=Number(e.b2||0); b3+=Number(e.b3||0); b4+=Number(e.b4||0); b5+=Number(e.b5||0);
+    a1+=Number(e.a1||0); a2+=Number(e.a2||0); a3+=Number(e.a3||0); a4+=Number(e.a4||0); a5+=Number(e.a5||0);
+  });
+  return {bucket:b, ada:ada, pata:pata, piece:piece, b1:b1,b2:b2,b3:b3,b4:b4,b5:b5, a1:a1,a2:a2,a3:a3,a4:a4,a5:a5};
+}
+function entryHTML(e){
+  let pTag=e.personName?'<span class="personTag">👤 '+e.personName.split('/')[0]+'</span><br>':'';
+  return '<div class="entry">'+pTag+'<b>'+e.date+' - '+e.vegName+'</b><br><span class="small">🪣 বাকেট (ফুল): ১ নম্বর '+e.b1+' | বড় '+e.b2+' | মিডিয়াম '+e.b3+' | ছোট '+e.b4+' | ডিস্কো '+e.b5+' = <b>মোট '+e.bucket+' বাকেট</b><br>১/২ আধা: ১ নম্বর আধা '+e.a1+' | বড় আধা '+e.a2+' | মিডিয়াম আধা '+e.a3+' | ছোট আধা '+e.a4+' | ডিস্কো আধা '+e.a5+' = <b>মোট '+e.ada+' আধা (১/২)</b><br>🌿 পাতা: '+e.pata+' বান্ডেল | 📦 পিস: '+e.piece+(e.note?' | 📝 '+e.note:'')+'</span><br><div style="display:flex;gap:6px;margin-top:8px"><button class="miniBtn btnOrange" onclick="editEntry('+e.id+')">✏️ এডিট / Edit</button><button class="miniBtn" style="background:#c62828" onclick="deleteEntry('+e.id+')">🗑️ ডিলিট / Delete</button></div></div>';
+}
+function renderDaily(){
+  let mv=document.getElementById('dailyMonth'); if(!mv) return;
+  if(!mv.value){ let d=new Date(); mv.value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }
+  let parts=mv.value.split('-'); let y=Number(parts[0]), m=Number(parts[1]);
+  let list=getMonthEntries(y,m);
+  let t=calcListTotals(list);
+  let sum=document.getElementById('dailySum'); if(sum) sum.innerHTML='<b>'+y+' - '+m+' মাস - এই মাসে টোটাল</b><br>🪣 মোট ফুল বাকেট: '+t.bucket+' | ১/২ মোট আধা: '+t.ada+' | 🌿 মোট বান্ডেল: '+t.pata+' | 📦 মোট পিস: '+t.piece;
+  let el=document.getElementById('dailyList'); if(!el) return;
+  let html='';
+  for(let day=1; day<=31; day++){
+    let dateStr=y+'-'+('0'+m).slice(-2)+'-'+('0'+day).slice(-2);
+    let dayList=list.filter(function(e){ return e.date===dateStr; });
+    if(!dayList.length){ html+='<div class="dayRow" style="opacity:.5;border-color:#ddd"><b>'+day+' তারিখ - '+dateStr+'</b><br><span class="small">কোনো হিসাব নাই</span></div>'; continue; }
+    let dt=calcListTotals(dayList);
+    let isOpen=(openDay===dateStr);
+    html+='<div class="dayRow '+(isOpen?'open':'')+'" onclick="toggleDay(\''+dateStr+'\')"><b>'+day+' তারিখ - '+dateStr+' 👆</b><br><span style="font-size:16px;font-weight:bold">🪣 '+dt.bucket+' বাকেট | ১/২ '+dt.ada+' আধা | 🌿 '+dt.pata+' বান্ডেল | 📦 '+dt.piece+' পিস</span>'+(isOpen?'<div style="margin-top:10px" onclick="event.stopPropagation()">'+dayList.map(entryHTML).join('')+'</div>':'')+'</div>';
+  }
+  el.innerHTML=html;
+}
+function toggleDay(dateStr){ openDay=(openDay===dateStr?null:dateStr); renderDaily(); }
+function renderMonthGrid(){
+  let ys=document.getElementById('yearSelect'); if(!ys) return;
+  let years=[]; let cy=new Date().getFullYear(); for(let y=cy-2;y<=cy+1;y++) years.push(y);
+  if(!ys.innerHTML) ys.innerHTML=years.map(function(y){ return '<option value="'+y+'" '+(y===selYear?'selected':'')+'>'+y+' সাল / Year / سنة</option>'; }).join('');
+  selYear=Number(ys.value||cy);
+  let names=["জানুয়ারি / January / يناير","ফেব্রুয়ারি / February / فبراير","মার্চ / March / مارس","এপ্রিল / April / أبريل","মে / May / مايو","জুন / June / يونيو","জুলাই / July / يوليو","আগস্ট / August / أغسطس","সেপ্টেম্বর / September / سبتمبر","অক্টোবর / October / أكتوبر","নভেম্বর / November / نوفمبر","ডিসেম্বর / December / ديسمبر"];
+  let grid=document.getElementById('monthGrid'); if(!grid) return;
+  grid.innerHTML=names.map(function(n,i){
+    let m=i+1; let list=getMonthEntries(selYear,m); let t=calcListTotals(list);
+    return '<button class="monthBtn '+(m===selMonth?'on':'')+'" onclick="selectMonth('+m+')">'+n+'<br><small>'+t.bucket+' বাকেট<br>১/২ '+t.ada+' আধা<br>'+t.pata+' বান্ডেল<br>'+t.piece+' পিস</small></button>';
+  }).join('');
+}
+function selectMonth(m){
+  selMonth=m; openMonthDay=null; renderMonthGrid();
+  let list=getMonthEntries(selYear,m).slice().sort(function(a,b){ return (a.date||'').localeCompare(b.date||''); });
+  let t=calcListTotals(list);
+  let names=["জানুয়ারি / January / يناير","ফেব্রুয়ারি / February / فبراير","মার্চ / March / مارس","এপ্রিল / April / أبريل","মে / May / مايو","জুন / June / يونيو","জুলাই / July / يوليو","আগস্ট / August / أغسطس","সেপ্টেম্বর / September / سبتمبر","অক্টোবর / October / أكتوبر","নভেম্বর / November / نوفمبر","ডিসেম্বর / December / ديسمبر"];
+  let d=document.getElementById('monthDetail'); if(d) d.innerHTML='<b>'+selYear+' - '+names[m-1]+' - ফুল ডিটেলস</b><br>🪣 মোট ফুল বাকেট: '+t.bucket+' (১ নম্বর '+t.b1+' | বড় '+t.b2+' | মিডিয়াম '+t.b3+' | ছোট '+t.b4+' | ডিস্কো '+t.b5+')<br>১/২ মোট আধা: '+t.ada+' (১ নম্বর আধা '+t.a1+' | বড় আধা '+t.a2+' | মিডিয়াম আধা '+t.a3+' | ছোট আধা '+t.a4+' | ডিস্কো আধা '+t.a5+')<br>🌿 মোট বান্ডেল: '+t.pata+' | 📦 মোট পিস: '+t.piece;
+  let el=document.getElementById('monthDetailList'); if(!el) return;
+  let html='';
+  for(let day=1; day<=31; day++){
+    let dateStr=selYear+'-'+('0'+m).slice(-2)+'-'+('0'+day).slice(-2);
+    let dayList=list.filter(function(e){ return e.date===dateStr; });
+    if(!dayList.length){ html+='<div class="dayRow" style="opacity:.5;border-color:#ddd"><b>'+day+' তারিখ - '+dateStr+'</b><br><span class="small">কোনো হিসাব নাই</span></div>'; continue; }
+    let dt=calcListTotals(dayList);
+    let isOpen=(openMonthDay===dateStr);
+    html+='<div class="dayRow '+(isOpen?'open':'')+'" onclick="toggleMonthDay(\''+dateStr+'\')"><b>'+day+' তারিখ - '+dateStr+' 👆</b><br><span style="font-size:16px;font-weight:bold">🪣 '+dt.bucket+' বাকেট | ১/২ '+dt.ada+' আধা | 🌿 '+dt.pata+' বান্ডেল | 📦 '+dt.piece+' পিস</span>'+(isOpen?'<div style="margin-top:10px" onclick="event.stopPropagation()">'+dayList.map(entryHTML).join('')+'</div>':'')+'</div>';
+  }
+  el.innerHTML=html;
+  let md=document.getElementById('monthDetail'); if(md) md.scrollIntoView({behavior:"smooth"});
+}
+function toggleMonthDay(dateStr){ openMonthDay=(openMonthDay===dateStr?null:dateStr); selectMonthKeep(); }
+function selectMonthKeep(){
+  let m=selMonth;
+  let list=getMonthEntries(selYear,m).slice().sort(function(a,b){ return (a.date||'').localeCompare(b.date||''); });
+  let t=calcListTotals(list);
+  let d=document.getElementById('monthDetail'); if(d) d.innerHTML='<b>'+selYear+' - '+m+' মাস - ফুল ডিটেলস</b><br>🪣 মোট বাকেট: '+t.bucket+' | ১/২ মোট আধা: '+t.ada+' | 🌿 মোট বান্ডেল: '+t.pata+' | 📦 মোট পিস: '+t.piece;
+  let el=document.getElementById('monthDetailList'); if(!el) return;
+  let html='';
+  for(let day=1; day<=31; day++){
+    let dateStr=selYear+'-'+('0'+m).slice(-2)+'-'+('0'+day).slice(-2);
+    let dayList=list.filter(function(e){ return e.date===dateStr; });
+    if(!dayList.length){ html+='<div class="dayRow" style="opacity:.5;border-color:#ddd"><b>'+day+' তারিখ - '+dateStr+'</b><br><span class="small">কোনো হিসাব নাই</span></div>'; continue; }
+    let dt=calcListTotals(dayList);
+    let isOpen=(openMonthDay===dateStr);
+    html+='<div class="dayRow '+(isOpen?'open':'')+'" onclick="toggleMonthDay(\''+dateStr+'\')"><b>'+day+' তারিখ - '+dateStr+'</b><br><span style="font-size:16px;font-weight:bold">🪣 '+dt.bucket+' বাকেট | ১/২ '+dt.ada+' আধা | 🌿 '+dt.pata+' বান্ডেল | 📦 '+dt.piece+' পিস</span>'+(isOpen?'<div style="margin-top:10px" onclick="event.stopPropagation()">'+dayList.map(entryHTML).join('')+'</div>':'')+'</div>';
+  }
+  el.innerHTML=html;
+}
+function renderVegList(){
+  let el=document.getElementById('vegList'); if(!el) return;
+  vegetables.sort(function(a,b){ return a.id-b.id; });
+  el.innerHTML=vegetables.map(function(v){
+    return '<div class="vegRow"><div><b>'+v.id+'. '+v.name+'</b><br><span class="small">✅ ঘর অটো লেগে গেছে - ৫ বাকেট + ৫ আধা (১/২)</span></div><div><button class="miniBtn btnOrange" onclick="editVeg('+v.id+')">✏️</button><button class="miniBtn" style="background:#c62828" onclick="deleteVeg('+v.id+')">🗑️</button></div></div>';
+  }).join('')||'সবজি নাই';
+}
+async function addVeg(){
+  let n=document.getElementById('newVegName').value.trim(); if(!n){ alert('সবজির নাম লিখুন'); return; }
+  let nid=vegetables.length?Math.max.apply(null,vegetables.map(function(v){ return v.id; }))+1:1;
+  vegetables.push({id:nid, name:n});
+  document.getElementById('newVegName').value='';
+  renderVegList(); renderAddCards(); await saveCloud(); showToast('✅ নতুন সবজি অ্যাড - '+nid+'. '+n+' - ঘর অটো লেগে গেছে ✅');
+}
+function editVeg(id){
+  let v=vegetables.find(function(x){ return x.id===id; }); if(!v) return;
+  let nn=prompt('সবজির নাম এডিট করুন - মার্কেটের নামে লিখুন - বাংলা / English / عربي:', v.name); if(nn===null) return; nn=nn.trim(); if(!nn) return;
+  let old=v.name; v.name=nn;
+  entries.forEach(function(e){ if(e.vegId===id) e.vegName=nn; });
+  renderVegList(); renderAddCards(); renderAll(); saveCloud(); showToast('✅ এডিট - '+old+' → '+nn);
+}
+async function deleteVeg(id){
+  let v=vegetables.find(function(x){ return x.id===id; }); if(!v) return;
+  if(!confirm('ডিলিট করবেন?\n'+v.id+'. '+v.name)) return;
+  vegetables=vegetables.filter(function(x){ return x.id!==id; });
+  vegetables.forEach(function(x,i){ x.id=i+1; });
+  renderVegList(); renderAddCards(); renderAll(); await saveCloud(); showToast('🗑️ ডিলিট - '+v.name);
+}
+function renderToday(){
+  let today=todayISO();
+  let list=entries.filter(function(e){ return e.date===today; }).slice().sort(function(a,b){ return (a.vegName||'').localeCompare(b.vegName||''); });
+  let t=calcListTotals(list);
+  let tb=document.getElementById('todayTotalBucket'); if(tb) tb.innerText=t.bucket;
+  let th=document.getElementById('todayTotalHalf'); if(th) th.innerText=t.ada;
+  let tbd=document.getElementById('todayTotalBundle'); if(tbd) tbd.innerText=t.pata;
+  let tp=document.getElementById('todayTotalPiece'); if(tp) tp.innerText=t.piece;
+  let td=document.getElementById('todayDateText'); if(td) td.innerText=today;
+  let el=document.getElementById('todayList'); if(el) el.innerHTML=list.length?list.map(entryHTML).join(''):'<p>আজ এখনো হিসাব নাই</p>';
+}
+function renderAll(){
+  renderPersonSelect(); renderPersonEdit(); renderAddCards(); renderVegList(); renderToday(); renderDaily(); renderMonthGrid();
+  let d=new Date(); let list=getMonthEntries(d.getFullYear(), d.getMonth()+1); let t=calcListTotals(list);
+  let mb=document.getElementById('monthTotalBucket'); if(mb) mb.innerText=t.bucket;
+  let mh=document.getElementById('monthTotalHalf'); if(mh) mh.innerText=t.ada;
+  let mbd=document.getElementById('monthTotalBundle'); if(mbd) mbd.innerText=t.pata;
+  let mp=document.getElementById('monthTotalPiece'); if(mp) mp.innerText=t.piece;
+}
+loadLocal();
+document.getElementById('entryDate').value=todayISO();
+let dm=document.getElementById('dailyMonth'); if(dm){ let d=new Date(); dm.value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }
+renderAll();
+setTimeout(function(){ try{ loadCloud(false); }catch(e){} },500);
+setInterval(function(){ try{ loadCloud(false); }catch(e){} },5000);
+</script>
+</body>
+</html>
